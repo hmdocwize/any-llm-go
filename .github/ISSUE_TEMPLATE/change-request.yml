@@ -1,74 +1,81 @@
 name: Change request
-description: Change record for the Docwize fork
+description: "Change record for this fork"
 body:
   - type: markdown
     attributes:
       value: |
         One change, one issue. Fill the plan before the work starts, link the pull request with `Refs #`, and close the issue by hand once the release is verified.
 
-        One person who is not the author approves the change. This repository is public: no customer data, internal links or keys. For a private request write only its number.
+        A maintainer who is not the author approves the change. This repository is public: no keys, customer data or private links.
 
   - type: textarea
     id: origin
     attributes:
-      label: Origin / linked request
-      description: The bug, feature, advisory or upstream release behind this change, or "Engineering initiated".
+      label: "Origin / linked request"
+      description: "The bug, feature, advisory or upstream release behind this change."
     validations:
       required: true
 
   - type: dropdown
     id: classification
     attributes:
-      label: Change classification
-      description: Standard = low-risk and repeatable; Normal = planned, needs its own review; Emergency = urgent, reviewed by the next business day.
+      label: "Change classification"
+      description: "Standard = low-risk and repeatable; Normal = planned, needs its own review; Emergency = urgent, reviewed right after the release."
       options:
-        - Normal
-        - Standard
-        - Emergency
+        - "Normal"
+        - "Standard"
+        - "Emergency"
     validations:
       required: true
 
   - type: dropdown
     id: importance
     attributes:
-      label: Importance
-      description: The owner of the library approves a High or Critical change too.
+      label: "Importance"
       options:
-        - Low
-        - Medium
-        - High
-        - Critical
+        - "Low"
+        - "Medium"
+        - "High"
+        - "Critical"
     validations:
       required: true
 
   - type: textarea
     id: scope
     attributes:
-      label: Scope and desired outcome
-      description: What changes and why, which providers and public types it affects, whether it breaks a caller, and what happens if it is not done.
+      label: "Scope and desired outcome"
+      description: "What changes and why, which providers and public types it affects, and whether it breaks a caller."
     validations:
       required: true
 
   - type: textarea
     id: security
     attributes:
-      label: Security impact
-      description: What is sent to a provider or logged, API keys, endpoints and new modules. Write "No material impact" with the reason where that is true.
+      label: "Security and operational impact"
+      description: "What is sent to a provider or logged, API keys, endpoints and new modules. Write \"No material impact\" with the reason where that is true."
     validations:
       required: true
 
   - type: textarea
     id: testing
     attributes:
-      label: Test / validation plan
-      description: Unit tests, and the providers the integration tests will run against.
+      label: "Test / validation plan"
+      description: "Unit tests, and the providers the integration tests will run against."
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: "Rollback / recovery plan"
+      description: "How a caller goes back: pin the previous tag, or what else is needed."
     validations:
       required: true
 
   - type: textarea
     id: release
     attributes:
-      label: Release and rollback
-      description: The planned tag, and how a caller goes back to the previous one. Add the tag and what was checked in the product that takes it before you close the issue.
+      label: "Release and verification"
+      description: "The planned tag, and what will be checked with it. Add the tag, the time and the result before you close the issue."
     validations:
       required: true
